@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surprise 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.container {
+  background: white;
+  padding: 2rem;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 420px;
+  width: 90%;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+button {
+  background: #ffc107;
+  border: none;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ffb300;
+}
+
+.no-btn {
+  background: #adb5bd;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Envelope */
+.envelope {
+  width: 260px;
+  height: 170px;
+  background: #ffc107;
+  margin: 2rem auto;
+  position: relative;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffd54f;
+  transform-origin: top;
+  transform: rotateX(0deg);
+  transition: transform 1s;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  font-weight: 700;
+  color: #f9a825;
+  font-size: 1rem;
+  line-height: 1.4;
+  transform: scale(0);
+  transition: transform 0.8s ease-out;
+}
+
+.open .message {
+  transform: scale(1);
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: explode 2.5s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {transform: translate(0,0) scale(1); opacity:1;}
+  100% {transform: translate(var(--x), var(--y)) rotate(720deg) scale(0); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="text">Est-ce que tu veux savoir ce que tes supers amis t'offrent pour ton super anniversaire ?? 🎂</h1>
+
+  <div class="buttons">
+    <button id="btnYes">Oui</button>
+    <button id="btnNo" class="no-btn">Non</button>
+    <button id="btn2" class="hidden">OUI JE VEUX</button>
+    <button id="btn3" class="hidden">Dites-moi mon cadeau</button>
+  </div>
+
+  <div id="envelope" class="envelope hidden">
+    <div class="flap"></div>
+    <div class="message">🎉 FÉLICITATIONS !!! 🎉<br><br>Tu remportes un stage de surf à Sanary-sur-Mer avec les copains 🏄‍♂️🌊</div>
+  </div>
+</div>
+
+<script>
+const btnYes = document.getElementById("btnYes");
+const btnNo = document.getElementById("btnNo");
+const btn2 = document.getElementById("btn2");
+const btn3 = document.getElementById("btn3");
+const envelope = document.getElementById("envelope");
+
+btnYes.onclick = () => {
+  btnYes.classList.add("hidden");
+  btnNo.classList.add("hidden");
+  btn2.classList.remove("hidden");
+}
+
+btnNo.onclick = () => {
+  btnNo.innerText = "Allez dis oui 😏";
+}
+
+btn2.onclick = () => {
+  btn2.classList.add("hidden");
+  btn3.classList.remove("hidden");
+}
+
+btn3.onclick = () => {
+  btn3.classList.add("hidden");
+  envelope.classList.remove("hidden");
+  setTimeout(() => envelope.classList.add("open"), 100);
+  launchConfetti();
+}
+
+function launchConfetti() {
+  for(let i=0;i<120;i++){
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = "50vw";
+    confetti.style.top = "50vh";
+    confetti.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    confetti.style.setProperty("--x", (Math.random()*400-200)+"px");
+    confetti.style.setProperty("--y", (Math.random()*400-200)+"px");
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>confetti.remove(),2500);
+  }
+}
+</script>
+
+</body>
+</html>
